@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vexora 3D</title>
+<link rel="icon" href="../../assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css?v=476447">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="stage" aria-label="3D"></canvas>
+<header class="bar">
+  <a class="brand" href="../../"><img src="../../assets/logo.svg" width="26" height="26" alt="">vexora</a>
+  <a id="back" href="../../#demos"></a>
+  <span class="spacer"></span>
+  <span id="badge"></span>
+  <button id="lang" type="button"></button>
+</header>
+<div id="info"></div>
+<section class="panel">
+  <h1 id="title"></h1>
+  <p id="hint"></p>
+  <div id="ui"></div>
+</section>
+<script type="module" src="./scene.js?v=476447"></script>
+</body>
+</html>

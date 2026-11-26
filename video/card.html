@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #0f0f10; color: #f3f1ec; font-family: "Manrope", sans-serif; overflow: hidden; }
+  .c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; }
+  img { width: 120px; height: 120px; }
+  h1 { font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 64px; margin: 0; letter-spacing: -0.01em; }
+  p { margin: 0; font-size: 28px; color: #cfcbc2; }
+  .y { color: #ffb800; }
+  .phone { font-family: "Unbounded", sans-serif; font-size: 54px; color: #ffb800; }
+  .bar { position: absolute; left: 0; bottom: 0; height: 8px; background: #ffb800; }
+</style>
+</head>
+<body>
+<div class="c" id="c"></div>
+<div class="bar" id="bar"></div>
+<script>
+  const p = new URLSearchParams(location.search);
+  const kind = p.get('kind') || 'intro';
+  const bg = (p.get('lang') || 'bg') === 'bg';
+  document.getElementById('c').innerHTML = kind === 'intro'
+    ? `<img src="../assets/logo.svg" alt=""><h1>vexora</h1><p>${bg ? 'Сайтове, които се <span class="y">разглеждат</span>, не само се гледат' : 'Websites people <span class="y">explore</span>, not just look at'}</p>`
+    : `<img src="../assets/logo.svg" alt=""><p>${bg ? 'Да видим как би изглеждал вашият сайт в 3D?' : 'Shall we see how your site could look in 3D?'}</p><div class="phone">089 684 1399</div>`;
+  const c = document.getElementById('c'), bar = document.getElementById('bar');
+  const DUR = 3;
+  window.__render = (t) => {
+    const fadeIn = Math.min(1, t / 0.6), fadeOut = Math.min(1, (DUR - t) / 0.5);
+    c.style.opacity = Math.max(0, Math.min(fadeIn, fadeOut));
+    c.style.transform = `translateY(${(1 - fadeIn) * 24}px)`;
+    bar.style.width = `${Math.min(100, (t / DUR) * 100)}%`;
+    return true;
+  };
+  window.__render(0);
+</script>
+</body>
+</html>

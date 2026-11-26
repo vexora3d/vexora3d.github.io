@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Vexora mark: an isometric cube split into a "V" - original placeholder mark -->
+  <path d="M32 4 56 18v28L32 60 8 46V18Z" fill="#ffb800"/>
+  <path d="M32 4 56 18 32 32 8 18Z" fill="#ffd25a"/>
+  <path d="M8 18 32 32v28L8 46Z" fill="#e0a200"/>
+  <path d="M20 24 32 44 44 24h-7l-5 9-5-9Z" fill="#0f0f10"/>
+</svg>
