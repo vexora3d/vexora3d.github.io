@@ -266,10 +266,28 @@
     fmsg.className = 'fmsg';
     fmsg.textContent = L ? 'Изпращане...' : 'Sending...';
     try {
-      const res = await fetch(form.getAttribute('action'), { method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form)).toString() });
-      if (!res.ok) throw new Error(String(res.status));
+      if (location.hostname.endsWith('netlify.app')) {
+        // Netlify Forms: stored + e-mailed to the owner
+        const res = await fetch(form.getAttribute('action'), { method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString() });
+        if (!res.ok) throw new Error(String(res.status));
+      } else {
+        // No server needed: the request arrives as a WhatsApp message (SMS on phones without WhatsApp)
+        const d = Object.fromEntries(new FormData(form));
+        const text = [L ? 'Нова заявка за 3D сайт (vexora)' : 'New 3D website request (vexora)',
+          `${L ? 'Име' : 'Name'}: ${d.name}`, d.company && `${L ? 'Фирма' : 'Company'}: ${d.company}`,
+          d.phone && `${L ? 'Телефон' : 'Phone'}: ${d.phone}`, `${L ? 'Имейл' : 'E-mail'}: ${d.email}`,
+          `${L ? 'Сфера' : 'Industry'}: ${d.industry}`, d.message && `${L ? 'Съобщение' : 'Message'}: ${d.message}`]
+          .filter(Boolean).join('\n');
+        const url = `https://wa.me/359896841399?text=${encodeURIComponent(text)}`;
+        if (!window.open(url, '_blank')) location.href = url;
+        fmsg.className = 'fmsg ok';
+        fmsg.textContent = L ? 'Отворихме WhatsApp с готово съобщение - натиснете „Изпрати“. Без WhatsApp? Обадете се или пишете SMS на 089 684 1399.'
+          : 'We opened WhatsApp with a ready message - just press Send. No WhatsApp? Call or text +359 89 684 1399.';
+        btn.disabled = false;
+        return;
+      }
       form.reset();
       fmsg.className = 'fmsg ok';
       fmsg.textContent = L ? 'Благодарим. Получихме заявката ви и ще се свържем с вас до 1 работен ден.'
