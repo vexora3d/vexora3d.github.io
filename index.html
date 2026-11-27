@@ -74,6 +74,24 @@
   .contact { text-align: center; }
   .contact h2 { margin: 0 auto 14px; }
   .contact p { color: var(--muted); margin: 0 auto 28px; max-width: 32em; }
+  .order { background: var(--ink2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .order .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start; }
+  .order .sub { color: var(--muted); margin: 14px 0 0; }
+  .order ul { margin: 20px 0 0; padding: 0; list-style: none; color: #cfcbc2; }
+  .order li { padding-left: 26px; position: relative; margin: 8px 0; }
+  .order li::before { content: ""; position: absolute; left: 0; top: 9px; width: 12px; height: 12px; border-radius: 3px; background: var(--yellow); }
+  form.f { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: var(--ink); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  form.f label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+  form.f .full { grid-column: 1 / -1; }
+  form.f input, form.f select, form.f textarea { font: inherit; font-size: 15px; color: #f3f1ec; background: #1d1d21; border: 1px solid #2c2c31; border-radius: 10px; padding: 11px 12px; width: 100%; }
+  form.f input:focus, form.f select:focus, form.f textarea:focus { outline: 2px solid var(--yellow); border-color: transparent; }
+  form.f textarea { min-height: 96px; resize: vertical; }
+  form.f button { grid-column: 1 / -1; border: 0; cursor: pointer; font: inherit; justify-content: center; }
+  form.f .hp { display: none; }
+  .fmsg { grid-column: 1 / -1; margin: 0; font-size: 14px; min-height: 20px; }
+  .fmsg.ok { color: #7fd6a0; } .fmsg.err { color: #ff8a80; }
+  .consent { grid-column: 1 / -1; font-size: 12px; color: var(--muted); margin: 0; }
+  @media (max-width: 860px) { .order .wrap { grid-template-columns: 1fr; } form.f { grid-template-columns: 1fr; } }
   .phone { font-family: "Unbounded", sans-serif; font-size: clamp(26px, 4vw, 44px); color: var(--yellow); text-decoration: none; font-weight: 600; }
   footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: 13px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -95,6 +113,7 @@
     <div class="links">
       <a href="#demos" data-bg="Демота" data-en="Demos">Демота</a>
       <a href="#how" data-bg="Как работим" data-en="How we work">Как работим</a>
+      <a href="#order" data-bg="Заявка" data-en="Get a quote">Заявка</a>
       <a href="#contact" data-bg="Контакт" data-en="Contact">Контакт</a>
     </div>
     <button class="lang" id="lang" type="button">EN</button>
@@ -109,7 +128,8 @@
       <p class="lead" data-bg="Правим 3D разходки, конфигуратори и интерактивни продукти, които работят директно в браузъра – на компютър и на телефон, без приложения."
          data-en="We build 3D walkthroughs, configurators and interactive products that run right in the browser - on desktop and phone, no apps.">Правим 3D разходки, конфигуратори и интерактивни продукти, които работят директно в браузъра – на компютър и на телефон, без приложения.</p>
       <div class="cta">
-        <a class="btn primary" href="#demos" data-bg="Вижте демотата" data-en="See the demos">Вижте демотата</a>
+        <a class="btn primary" href="#order" data-bg="Заявете 3D сайт" data-en="Get a 3D website">Заявете 3D сайт</a>
+        <a class="btn ghost" href="#demos" data-bg="Вижте демотата" data-en="See the demos">Вижте демотата</a>
         <a class="btn ghost" href="tel:+359896841399">089 684 1399</a>
       </div>
     </div>
@@ -158,6 +178,46 @@
   </div>
 </section>
 
+<section id="order" class="order">
+  <div class="wrap">
+    <div>
+      <h2 data-bg="Заявете 3D сайт" data-en="Get a 3D website">Заявете 3D сайт</h2>
+      <p class="sub" data-bg="Оставете данни и ще се свържем с вас до 1 работен ден." data-en="Leave your details and we will get back to you within 1 business day.">Оставете данни и ще се свържем с вас до 1 работен ден.</p>
+      <ul>
+        <li data-bg="Кратко демо с ваш продукт или пространство" data-en="A short demo with your own product or space">Кратко демо с ваш продукт или пространство</li>
+        <li data-bg="Ясна цена и срок, преди да започнем" data-en="A clear price and timeline before we start">Ясна цена и срок, преди да започнем</li>
+        <li data-bg="Сайт, който работи и на телефон" data-en="A site that works on phones too">Сайт, който работи и на телефон</li>
+      </ul>
+    </div>
+    <form class="f" name="order" method="POST" data-netlify="true" netlify-honeypot="website_url" action="thanks.html">
+      <input type="hidden" name="form-name" value="order">
+      <p class="hp"><label>Website <input name="website_url" tabindex="-1" autocomplete="off"></label></p>
+      <label><span data-bg="Име *" data-en="Name *">Име *</span><input name="name" required autocomplete="name"></label>
+      <label><span data-bg="Фирма" data-en="Company">Фирма</span><input name="company" autocomplete="organization"></label>
+      <label><span data-bg="Телефон" data-en="Phone">Телефон</span><input name="phone" type="tel" autocomplete="tel"></label>
+      <label><span data-bg="Имейл *" data-en="E-mail *">Имейл *</span><input name="email" type="email" required autocomplete="email"></label>
+      <label class="full"><span data-bg="Сфера" data-en="Industry">Сфера</span>
+        <select name="industry">
+          <option value="Строителство / имоти" data-bg="Строителство / имоти" data-en="Property / development">Строителство / имоти</option>
+          <option value="Архитектура / интериор" data-bg="Архитектура / интериор" data-en="Architecture / interiors">Архитектура / интериор</option>
+          <option value="Мебели / декор" data-bg="Мебели / декор" data-en="Furniture / decor">Мебели / декор</option>
+          <option value="Луксозни продукти" data-bg="Луксозни продукти" data-en="Luxury products">Луксозни продукти</option>
+          <option value="Автомобили / яхти / техника" data-bg="Автомобили / яхти / техника" data-en="Cars / yachts / machinery">Автомобили / яхти / техника</option>
+          <option value="Хотели / ресторанти / винарни" data-bg="Хотели / ресторанти / винарни" data-en="Hotels / restaurants / wineries">Хотели / ресторанти / винарни</option>
+          <option value="Технологии / SaaS" data-bg="Технологии / SaaS" data-en="Tech / SaaS">Технологии / SaaS</option>
+          <option value="Онлайн магазин" data-bg="Онлайн магазин" data-en="E-commerce">Онлайн магазин</option>
+          <option value="Събития / музеи / галерии" data-bg="Събития / музеи / галерии" data-en="Events / museums / galleries">Събития / музеи / галерии</option>
+          <option value="Клиника / фитнес" data-bg="Клиника / фитнес" data-en="Clinic / gym">Клиника / фитнес</option>
+          <option value="Друго" data-bg="Друго" data-en="Other">Друго</option>
+        </select></label>
+      <label class="full"><span data-bg="Какво искате да покажете в 3D?" data-en="What would you like to show in 3D?">Какво искате да покажете в 3D?</span><textarea name="message"></textarea></label>
+      <p class="consent" data-bg="Изпращайки формата, се съгласявате да се свържем с вас по повод заявката. Не споделяме данните ви." data-en="By sending the form you agree that we contact you about your request. We do not share your data.">Изпращайки формата, се съгласявате да се свържем с вас по повод заявката. Не споделяме данните ви.</p>
+      <button class="btn primary" type="submit" data-bg="Изпратете заявката" data-en="Send request">Изпратете заявката</button>
+      <p class="fmsg" id="fmsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <div class="wrap">
     <h2 data-bg="Да видим как би изглеждал вашият сайт в 3D?" data-en="Shall we see how your site could look in 3D?">Да видим как би изглеждал вашият сайт в 3D?</h2>
@@ -197,6 +257,28 @@
     }).join('');
   };
   document.querySelector('#lang').onclick = () => { lang = lang === 'bg' ? 'en' : 'bg'; render(); };
+  const form = document.querySelector('form.f'), fmsg = document.querySelector('#fmsg');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const L = lang === 'bg';
+    const btn = form.querySelector('button');
+    btn.disabled = true;
+    fmsg.className = 'fmsg';
+    fmsg.textContent = L ? 'Изпращане...' : 'Sending...';
+    try {
+      const res = await fetch(form.getAttribute('action'), { method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString() });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      fmsg.className = 'fmsg ok';
+      fmsg.textContent = L ? 'Благодарим. Получихме заявката ви и ще се свържем с вас до 1 работен ден.'
+        : 'Thank you. We received your request and will get back to you within 1 business day.';
+    } catch (err) {
+      fmsg.className = 'fmsg err';
+      fmsg.textContent = L ? 'Нещо се обърка. Обадете ни се на 089 684 1399.' : 'Something went wrong. Please call 089 684 1399.';
+    } finally { btn.disabled = false; }
+  });
   render();
 
   // hero: the Vexora mark as a live 3D object
